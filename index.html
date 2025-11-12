@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Toko Komputer R3 - Blue Gaming</title>
+<meta name="description" content="Toko Komputer R3 - Tema gaming biru. 3 Laptop, 3 Mouse, 3 Keyboard, 3 Monitor. Fitur: cart, checkout, promo countdown, modal detail, RGB lines, parallax banner.">
+<style> 
+  /* ===== Reset & base ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html,body { height:100%; }
+  body {
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: #0A0F1F; /* main bg */
+    color: #E6E6E6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height:1.4;
+    padding-bottom:90px;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* ===== Colors =====
+     primary neon: #00B4FF
+     hover neon:   #14CCFF
+     panel/card:   #11182A
+     border accent:#1B2B48
+  ==================================================*/
+  :root{
+    --bg: #0A0F1F;
+    --panel: #11182A;
+    --border: #14263a;
+    --neon: #00B4FF;
+    --neon-h: #14CCFF;
+    --muted: #8BA3C7;
+    --accent: #00b4ff;
+  }
+
+  /* ===== Container ===== */
+  .wrap { max-width:980px; margin:18px auto; padding:14px; position:relative; }
+
+  /* ===== RGB lines (top & bottom) ===== */
+  .rgb-line {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 6px;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,180,255,0.15), rgba(20,204,255,0.12));
+    filter: blur(8px);
+  }
+  .rgb-line.top { top: 0; }
+  .rgb-line.bottom { bottom: 0; }
+
+  /* animated thin lines */
+  .rgb-effect {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    animation: flow 3s linear infinite;
+    opacity: 0.6;
+    filter: blur(3px);
+    transform-origin: left center;
+  }
+  @keyframes flow {
+    from { background-position: 0 0; transform: translateX(-30%); }
+    to { background-position: 200% 0; transform: translateX(30%); }
+  }
+
+  /* ===== Header ===== */
+  header.site-header {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .logo {
+    width:56px; height:56px; border-radius:10px;
+    background: linear-gradient(135deg,#0059b3,#00b4ff);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;color:white;font-size:18px; box-shadow: 0 8px 30px rgba(0,180,255,0.08);
+  }
+  .brand h1 { font-size:18px; }
+  .brand p { font-size:12px; color:var(--muted); margin-top:4px; }
+
+  .header-right { margin-left:auto; display:flex; gap:10px; align-items:center; }
+  .promo-badge {
+    background: linear-gradient(90deg,#0059b3,#00b4ff); color:#fff;
+    padding:8px 12px; border-radius:8px; font-weight:800; box-shadow: 0 8px 30px rgba(0,180,255,0.06);
+  }
+
+  .search input {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.03);
+    color: #E6E6E6;
+    padding:8px 10px;
+    border-radius:8px;
+    width:240px;
+  }
+
+  /* ===== Hero (parallax) ===== */
+  .hero {
+    margin-top:14px;
+    height:220px;
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    background: linear-gradient(180deg, rgba(0,20,40,0.6), rgba(0,10,20,0.6));
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px;
+  }
+  .hero .bg-layer {
+    position:absolute; inset:0; background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f7f3e9a2f9b8a5c7e3f6a9b2e1f1c7c');
+    background-size:cover; background-position:center;
+    transform: translateZ(0);
+    filter: brightness(0.35) saturate(1.2);
+    z-index:0;
+    will-change: transform;
+  }
+  .hero .overlay {
+    position: absolute; inset:0; z-index:1;
+    background: linear-gradient(90deg, rgba(0,0,0,0.2), rgba(0,0,0,0.15));
+  }
+  .hero .content {
+    position:relative; z-index:2; color:#eaf7ff;
+    max-width:640px;
+  }
+  .hero h2 { font-size:20px; margin-bottom:8px; color:#cfefff; }
+  .hero p { color: #bfe6ff; opacity:0.9; font-size:13px; }
+
+  /* small parallax shapes */
+  .hero .parallax-shape {
+    position:absolute; right: -60px; top: -20px;
+    width: 420px; height:420px;
+    background: radial-gradient(circle at 20% 20%, rgba(0,180,255,0.12), transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(20,204,255,0.06), transparent 30%);
+    filter: blur(30px);
+    z-index:0; pointer-events:none;
+    transform: translateZ(0);
+  }
+
+  /* ===== Product list vertical ===== */
+  .product-list { margin-top:16px; display:flex; flex-direction:column; gap:14px; }
+  .product {
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border: 1px solid var(--border);
+    border-radius:12px; padding:12px; display:flex; gap:12px; align-items:center;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .product:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .thumb { width:150px; height:110px; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); flex-shrink:0; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .4s ease; }
+  .product:hover .thumb img { transform: scale(1.05); }
+  .info { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .info h3 { font-size:16px; color:#e8f8ff; }
+  .meta { display:flex; gap:10px; align-items:center; font-size:13px; color:var(--muted); }
+  .price { color:var(--neon); font-weight:800; }
+  .rating { color:#ffd166; font-weight:700; }
+  .small { color:#9db8d5; font-size:13px; }
+
+  .controls { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+  .btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:800; }
+  .btn.detail { background: rgba(0,0,0,0.5); color:#bfefff; border: 1px solid rgba(255,255,255,0.03); }
+  .btn.cart { background: linear-gradient(90deg,var(--neon),var(--neon-h)); color:#001224; box-shadow: 0 10px 30px rgba(0,180,255,0.1); }
+  .btn.countdown { background: transparent; color:#bfefff; border:1px dashed rgba(255,255,255,0.03); padding:6px 8px; font-weight:700; }
+
+  /* ===== Modal overlay ===== */
+  .overlay { display:none; position:fixed; inset:0; background: rgba(0,0,0,0.6); z-index:1200; justify-content:center; align-items:flex-start; padding-top:6vh; }
+  .modal { width:92%; max-width:860px; background: linear-gradient(180deg,#071123,#04101a); border-radius:12px; padding:16px; border: 1px solid rgba(255,255,255,0.03); box-shadow: 0 20px 60px rgba(0,0,0,0.75); color:#dbeeff; }
+
+  .modal-grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:start; }
+  .modal .img img { width:100%; height:100%; object-fit:cover; border-radius:8px; border: 1px solid rgba(255,255,255,0.03); }
+  .modal h2 { color:#e6f8ff; margin-bottom:6px; }
+  .modal p { color:#cfeeff; font-size:14px; margin-bottom:8px; }
+
+  .modal .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+
+  .field { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .field input[type="number"], .field select, .field input[type="text"] { background: #06101a; border: 1px solid rgba(255,255,255,0.03); color:#e6f8ff; padding:8px 10px; border-radius:8px; }
+
+  /* ===== Cart drawer (floating) ===== */
+  .cart-btn { position: fixed; right:18px; bottom:92px; z-index:1300; background: linear-gradient(90deg,var(--neon),var(--neon-h)); color:#001224; padding:12px 14px; border-radius:14px; font-weight:800; display:flex; gap:8px; align-items:center; cursor:pointer; box-shadow: 0 12px 40px rgba(0,180,255,0.12); }
+  .cart-drawer { position: fixed; right:18px; bottom:18px; z-index:1400; width:360px; max-width:92%; background:linear-gradient(180deg,#071123,#04101a); border-radius:12px; padding:12px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px; border:1px solid rgba(255,255,255,0.03); }
+  .cart-item { display:flex; gap:8px; align-items:center; border-bottom:1px dashed rgba(255,255,255,0.03); padding-bottom:8px; }
+  .cart-item img { width:60px; height:44px; object-fit:cover; border-radius:6px; }
+
+  /* ===== Countdown ===== */
+  .countdown {
+    display:inline-block; padding:8px 10px; border-radius:8px; background: linear-gradient(90deg, rgba(0,180,255,0.08), rgba(20,204,255,0.04)); color:#dff6ff; border:1px solid rgba(0,180,255,0.06); font-weight:800;
+  }
+
+  /* ===== Toast ===== */
+  .toast { position: fixed; right:18px; bottom:18px; z-index:1600; background: rgba(2,10,20,0.9); color: #e6f8ff; padding:12px 16px; border-radius:10px; border-left:4px solid var(--neon); display:none; box-shadow: 0 10px 40px rgba(0,0,0,0.6); font-weight:700; }
+
+  /* ===== Footer ===== */
+  footer { position: fixed; left:0; right:0; bottom:0; background: linear-gradient(90deg,#04101a,#071523); border-top:1px solid rgba(255,255,255,0.02); padding:12px; color:#9fbfdc; font-size:13px; display:flex; justify-content:center; gap:10px; align-items:center; }
+
+  /* ===== Responsive ===== */
+  @media (max-width:820px) {
+    .modal-grid { grid-template-columns: 1fr; }
+    .thumb { width:100%; height:150px; }
+    .product { flex-direction: column; align-items:stretch; }
+    .search input { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+
+  <!-- RGB top line -->
+  <div class="rgb-line top" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+	
+      <div class="logo" aria-hidden="true">R3</div>
+      <div class="brand">
+        <h1>Toko Komputer R3</h1>
+        <p>Blue Gaming — Performa & Visual</p>
+      </div>
+
+      <div class="header-right" role="region" aria-label="Header actions">
+        <div class="promo-badge">FLASH SALE</div>
+        <div class="search"><input id="searchInput" type="search" placeholder="Cari produk..." onkeyup="searchProduct()"></div>
+      </div>
+	  
+
+      <!-- subtle RGB moving line in header -->
+      <div class="rgb-effect" style="top: 100%; height:2px;"></div>
+    </header>
+
+    <!-- Hero: parallax banner -->
+    <section class="hero" id="hero">
+      <div class="bg-layer" id="heroBg" aria-hidden="true"></div>
+      <div class="overlay"></div>
+      <div class="parallax-shape" aria-hidden="true"></div>
+
+      <div class="content">
+        <h2>Promo Minggu Ini — Diskon Laptop Gaming & Monitor</h2>
+        <p>Dapatkan potongan harga + pengiriman prioritas. Promo berakhir dalam:</p>
+        <div style="margin-top:10px;">
+          <span class="countdown" id="promoCountdown">-- : -- : --</span>
+        </div>
+      </div>
+
+      <div style="margin-left:auto;">
+        <button class="btn detail" onclick="openCart()">Lihat Keranjang</button>
+      </div>
+    </section>
+
+    <!-- Product list vertical -->
+    <section class="product-list" id="productList" role="list">
+
+      <!-- Laptop 1 -->
+      <article class="product" data-name="laptop gaming" data-price="12500000" data-stock="5" data-rating="4.6" role="listitem">
+        <div class="thumb"><img src="data:image/webp;base64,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" alt="Laptop Gaming"></div>
+        <div class="info">
+          <h3>Laptop Gaming</h3>
+          <div class="meta">
+            <div class="price">Rp 12.500.000</div>
+            <div class="rating">★ 4.6</div>
+            <div class="small">Stok: 5</div>
+          </div>
+          <div class="small">Prosesor tinggi & GPU mumpuni untuk gaming dan rendering.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Laptop 2 -->
+      <article class="product" data-name="laptop bisnis" data-price="9800000" data-stock="6" data-rating="4.3" role="listitem">
+        <div class="thumb"><img src="https://thvnext.bing.com/th/id/OIP.RsJ71wJ0P14y8NnAI5gFRQHaEK?w=322&h=181&c=7&r=0&o=7&cb=12&dpr=1.5&pid=1.7&rm=3&ucfimg=1" alt="Laptop Bisnis"></div>
+        <div class="info">
+          <h3>Laptop Bisnis</h3>
+          <div class="meta">
+            <div class="price">Rp 9.800.000</div>
+            <div class="rating">★ 4.3</div>
+            <div class="small">Stok: 6</div>
+          </div>
+          <div class="small">Ringan, baterai awet, aman untuk pekerjaan kantoran.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Laptop 3 -->
+      <article class="product" data-name="laptop pelajar" data-price="6500000" data-stock="10" data-rating="4.1" role="listitem">
+        <div class="thumb"><img src="data:image/webp;base64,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" alt="Laptop Pelajar"></div>
+        <div class="info">
+          <h3>MSI Titan 18 HX Dragon Edition Norse Myth</h3>
+          <div class="meta">
+            <div class="price">Rp 114.500.000</div>
+            <div class="rating">★ 4.1</div>
+            <div class="small">Stok: 10</div>
+          </div>
+          <div class="small">sangat badas semua game berat libas</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Mouse 1 -->
+      <article class="product" data-name="mouse wireless" data-price="250000" data-stock="25" data-rating="4.2" role="listitem">
+        <div class="thumb"><img src="https://th.bing.com/th?id=OIF.i6PX36AVJ658FvmweGrg%2bw&w=328&h=184&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Mouse Wireless"></div>
+        <div class="info">
+          <h3>Mouse Wireless</h3>
+          <div class="meta">
+            <div class="price">Rp 250.000</div>
+            <div class="rating">★ 4.2</div>
+            <div class="small">Stok: 25</div>
+          </div>
+          <div class="small">Ringan, baterai tahan lama.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Mouse 2 -->
+      <article class="product" data-name="mouse gaming" data-price="450000" data-stock="14" data-rating="4.7" role="listitem">
+        <div class="thumb"><img src="https://th.bing.com/th/id/OIP.zss50SHwmQ3hCcJocl64FwHaEK?w=316&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Mouse Gaming"></div>
+        <div class="info">
+          <h3>Mouse Gaming</h3>
+          <div class="meta">
+            <div class="price">Rp 450.000</div>
+            <div class="rating">★ 4.7</div>
+            <div class="small">Stok: 14</div>
+          </div>
+          <div class="small">DPI tinggi & tombol macro.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Mouse 3 -->
+      <article class="product" data-name="mouse bluetooth" data-price="300000" data-stock="20" data-rating="4.4" role="listitem">
+        <div class="thumb"><img src="https://png.pngtree.com/background/20230527/original/pngtree-an-elegant-computer-mouse-with-blue-glowing-lights-picture-image_2770471.jpg" alt="Mouse Bluetooth"></div>
+        <div class="info">
+          <h3>Mouse Bluetooth</h3>
+          <div class="meta">
+            <div class="price">Rp 300.000</div>
+            <div class="rating">★ 4.4</div>
+            <div class="small">Stok: 20</div>
+          </div>
+          <div class="small">Tanpa dongle, cocok mobile.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Keyboard 1 -->
+      <article class="product" data-name="keyboard mechanical" data-price="850000" data-stock="9" data-rating="4.8" role="listitem">
+        <div class="thumb"><img src="https://tse1.mm.bing.net/th/id/OIP.6X94Q7YwJLYc4TXuA538JwHaEj?w=1280&h=786&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Keyboard Mechanical"></div>
+        <div class="info">
+          <h3>Keyboard Mechanical</h3>
+          <div class="meta">
+            <div class="price">Rp 850.000</div>
+            <div class="rating">★ 4.8</div>
+            <div class="small">Stok: 9</div>
+          </div>
+          <div class="small">Switch tactile untuk pengalaman mengetik terbaik.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Keyboard 2 -->
+      <article class="product" data-name="keyboard wireless" data-price="600000" data-stock="18" data-rating="4.3" role="listitem">
+        <div class="thumb"><img src="https://cdn.mos.cms.futurecdn.net/GsUXYTH9xYkmMNFhGnDQXm-1200-80.jpg" alt="Keyboard Wireless"></div>
+        <div class="info">
+          <h3>Keyboard Wireless</h3>
+          <div class="meta">
+            <div class="price">Rp 600.000</div>
+            <div class="rating">★ 4.3</div>
+            <div class="small">Stok: 18</div>
+          </div>
+          <div class="small">Minimalis & nyaman.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Keyboard 3 -->
+      <article class="product" data-name="keyboard bluetooth" data-price="700000" data-stock="12" data-rating="4.5" role="listitem">
+        <div class="thumb"><img src="https://tse4.mm.bing.net/th/id/OIP.ZT5D9ZQrc-BGJyjg_YXPcgHaLH?pid=ImgDet&w=178&h=267&c=7&dpr=1,5&o=7&rm=3" alt="Keyboard Bluetooth"></div>
+        <div class="info">
+          <h3>Keyboard Bluetooth</h3>
+          <div class="meta">
+            <div class="price">Rp 700.000</div>
+            <div class="rating">★ 4.5</div>
+            <div class="small">Stok: 12</div>
+          </div>
+          <div class="small">Multi-device switching.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Monitor 1 -->
+      <article class="product" data-name="monitor full hd" data-price="1750000" data-stock="7" data-rating="4.4" role="listitem">
+        <div class="thumb"><img src="https://tse2.mm.bing.net/th/id/OIP.UFR89H4krr0atmcHcDfddQHaE7?pid=ImgDet&w=178&h=118&c=7&dpr=1,5&o=7&rm=3" alt="Monitor Full HD"></div>
+        <div class="info">
+          <h3>Monitor Full HD</h3>
+          <div class="meta">
+            <div class="price">Rp 1.750.000</div>
+            <div class="rating">★ 4.4</div>
+            <div class="small">Stok: 7</div>
+          </div>
+          <div class="small">24" Full HD, ideal untuk kerja & multimedia.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Monitor 2 -->
+      <article class="product" data-name="monitor 4k" data-price="3200000" data-stock="4" data-rating="4.7" role="listitem">
+        <div class="thumb"><img src="https://tse1.mm.bing.net/th/id/OIP.TukXlNV5ExlgpsWNgRVmOAHaFj?pid=ImgDet&w=178&h=133&c=7&dpr=1,5&o=7&rm=3" alt="Monitor 4K"></div>
+        <div class="info">
+          <h3>Monitor 4K</h3>
+          <div class="meta">
+            <div class="price">Rp 10.200.000</div>
+            <div class="rating">★ 4.9</div>
+            <div class="small">Stok: 4</div>
+          </div>
+          <div class="small">27" 4K — warna akurat untuk editing.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <!-- Monitor 3 -->
+      <article class="product" data-name="monitor gaming" data-price="2800000" data-stock="6" data-rating="4.6" role="listitem">
+        <div class="thumb"><img src="https://tse1.mm.bing.net/th/id/OIP.tiYrMSta5qD7Xynjjq2XewHaFS?pid=ImgDet&w=178&h=126&c=7&dpr=1,5&o=7&rm=3" alt="Monitor Gaming"></div>
+        <div class="info">
+          <h3>Monitor Gaming</h3>
+          <div class="meta">
+            <div class="price">Rp 17.800.000</div>
+            <div class="rating">★ 4.6</div>
+            <div class="small">Stok: 6</div>
+          </div>
+          <div class="small">Refresh rate tinggi untuk pengalaman gaming mulus.</div>
+        </div>
+        <div class="controls">
+          <button class="btn detail" onclick="showDetailFromEl(this.closest('.product'))">Lihat Detail</button>
+          <button class="btn cart" onclick="addToCartFromEl(this.closest('.product'))">Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Detail Modal -->
+    <div class="overlay" id="detailOverlay" onclick="overlayClose(event)">
+      <div class="modal" id="detailModal" onclick="event.stopPropagation()">
+        <div class="modal-grid">
+          <div class="img"><img id="modalImg" src="" alt="Produk"></div>
+          <div>
+            <h2 id="modalTitle">Nama Produk</h2>
+            <div id="modalPrice" style="font-weight:800;color:var(--neon);margin-bottom:6px;">Rp 0</div>
+            <div id="modalRating" style="color:#ffd166;margin-bottom:8px;">★ 0</div>
+            <p id="modalDesc" style="color:#cfefff;font-size:14px;margin-bottom:6px;">Deskripsi produk...</p>
+
+            <div class="field">
+              <label>Jumlah</label>
+              <input type="number" id="modalQty" value="1" min="1">
+            </div>
+
+            <div class="field">
+              <label>Pilih Metode Pembayaran</label>
+              <select id="modalPayment">
+                <option>Transfer Bank</option>
+                <option>COD</option>
+                <option>QRIS</option>
+              </select>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn cart" onclick="modalAddToCart()">Tambah ke Keranjang</button>
+              <button class="btn detail" onclick="modalOrder()">Pesan Sekarang</button>
+              <button class="btn detail" onclick="closeDetail()">Tutup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <h3>Keranjang Saya</h3>
+      <div id="cartItems" style="max-height:300px;overflow:auto;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <div style="font-weight:800">Total: <span id="cartTotal">Rp 0</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn detail" onclick="clearCart()">Kosongkan</button>
+          <button class="btn cart" onclick="checkout()">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating cart button -->
+    <div class="cart-btn" id="cartBtn" onclick="toggleCart()" title="Lihat Keranjang">🛒 <span id="cartCount">0</span></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+  </div> <!-- /wrap -->
+
+  <!-- RGB bottom line -->
+  <div class="rgb-line bottom" aria-hidden="true"></div>
+
+  <footer>
+    &copy; 2025 Toko Komputer Bagir • Blue Gaming Theme
+  </footer>
+  <!-- =========================
+     CONTACT SECTION (OPTION A)
+========================= -->
+<section id="contact" style="
+  background: radial-gradient(circle at top left, #0d1b2a, #000814);
+  background-image: url('https://www.transparenttextures.com/patterns/circuits.png');
+  color: #00b4d8;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Orbitron', sans-serif;
+  border-top: 2px solid #00b4d8;
+  box-shadow: 0 -5px 15px rgba(0, 180, 216, 0.4);
+">
+  <h2 style="font-size: 32px; letter-spacing: 2px; text-transform: uppercase;">
+    Contact Us
+  </h2>
+  <p style="color: #90e0ef; margin-bottom: 40px;">
+    Hubungi kami untuk pemesanan, kerja sama, atau pertanyaan seputar produk gaming.
+  </p>
+
+  <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+
+    <!-- WhatsApp -->
+    <div style="background: rgba(0, 180, 216, 0.1); border: 1px solid #00b4d8; border-radius: 10px; padding: 20px; width: 250px; transition: 0.3s;">
+      
+      <h3 style="color: #00b4d8;">WhatsApp</h3>
+      <p>+62 812-3456-7890</p>
+      <a href="https://wa.me/6281234567890" target="_blank" style="text-decoration: none; color: #90e0ef;">Chat Sekarang</a>
+    </div>
+
+    <!-- Email -->
+    <div style="background: rgba(0, 180, 216, 0.1); border: 1px solid #00b4d8; border-radius: 10px; padding: 20px; width: 250px; transition: 0.3s;">
+     
+      <h3 style="color: #00b4d8;">Email</h3>
+      <p>cybertech@gmail.com</p>
+      <a href="mailto:cybertech@gmail.com" style="text-decoration: none; color: #90e0ef;">Kirim Pesan</a>
+    </div>
+
+    <!-- Instagram -->
+    <div style="background: rgba(0, 180, 216, 0.1); border: 1px solid #00b4d8; border-radius: 10px; padding: 20px; width: 250px; transition: 0.3s;">
+     
+      <h3 style="color: #00b4d8;">Instagram</h3>
+      <p>@cybertech_store</p>
+      <a href="https://instagram.com/cybertech_store" target="_blank" style="text-decoration: none; color: #90e0ef;">Kunjungi</a>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+  /* ===== State & elements ===== */
+  const productEls = [...document.querySelectorAll('.product')];
+  const detailOverlay = document.getElementById('detailOverlay');
+  const detailModal = document.getElementById('detailModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalRating = document.getElementById('modalRating');
+  const modalQty = document.getElementById('modalQty');
+  const modalPayment = document.getElementById('modalPayment');
+
+  const cartDrawer = document.getElementById('cartDrawer');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartCountEl = document.getElementById('cartCount');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const toastEl = document.getElementById('toast');
+
+  let currentProduct = null;
+  let cart = JSON.parse(localStorage.getItem('bk_cart') || '[]');
+
+  /* ===== Helper ===== */
+  function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+  function showToast(msg, t=2200){ toastEl.textContent = msg; toastEl.style.display='block'; clearTimeout(window._t); window._t=setTimeout(()=>toastEl.style.display='none', t); }
+  function saveCart(){ localStorage.setItem('bk_cart', JSON.stringify(cart)); renderCart(); }
+
+  /* ===== Render cart ===== */
+  function renderCart(){
+    cartItemsEl.innerHTML = '';
+    if(cart.length === 0){
+      cartItemsEl.innerHTML = '<div style="color:#9fbfdc;padding:10px">Keranjang kosong</div>';
+      cartCountEl.textContent = '0';
+      cartTotalEl.textContent = 'Rp 0';
+      return;
+    }
+    let total = 0;
+    cart.forEach((it, idx)=>{
+      const subtotal = it.price * it.qty;
+      total += subtotal;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <img src="${it.img}" alt="${it.name}">
+        <div style="flex:1">
+          <div style="font-weight:800">${it.name}</div>
+          <div style="color:#9db8d5;font-size:13px">Harga: ${rupiah(it.price)}</div>
+          <div style="margin-top:6px">Qty: <input type="number" min="1" value="${it.qty}" data-idx="${idx}" style="width:70px;background:#06101a;border:1px solid rgba(255,255,255,0.03);color:#e6f8ff;padding:4px;border-radius:6px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button data-remove="${idx}" style="background:transparent;border:none;color:#00b4ff;cursor:pointer;font-weight:800">Hapus</button>
+        </div>
+      `;
+      cartItemsEl.appendChild(div);
+    });
+
+    // attach events
+    cartItemsEl.querySelectorAll('input[type="number"]').forEach(inp=>{
+      inp.addEventListener('change', e=>{
+        const i = Number(e.target.dataset.idx);
+        let v = Number(e.target.value);
+        if(v < 1) v = 1;
+        // stock check
+        const stock = Number(getProductDataByName(cart[i].name).stock || 9999);
+        if(v > stock){ showToast('Stok tidak cukup. Tersisa: ' + stock); e.target.value = stock; v = stock; }
+        cart[i].qty = v; saveCart();
+      });
+    });
+    cartItemsEl.querySelectorAll('[data-remove]').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const idx = Number(e.target.getAttribute('data-remove'));
+        cart.splice(idx,1); saveCart(); showToast('Item dihapus');
+      });
+    });
+
+    cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+    cartTotalEl.textContent = rupiah(total);
+  }
+
+  /* ===== Helpers to read product data ===== */
+  function getProductDataByEl(el){
+    return {
+      name: el.getAttribute('data-name') || el.querySelector('h3')?.innerText,
+      price: Number(el.getAttribute('data-price') || el.querySelector('.price')?.innerText.replace(/[^0-9]/g,'')),
+      stock: Number(el.getAttribute('data-stock') || 9999),
+      rating: Number(el.getAttribute('data-rating') || 0),
+      img: el.querySelector('img')?.src || '',
+      desc: el.querySelector('.small')?.innerText || ''
+    };
+  }
+  function getProductDataByName(name){
+    const el = productEls.find(x => (x.getAttribute('data-name')||'').toLowerCase() === name.toLowerCase() || (x.querySelector('h3')?.innerText||'').toLowerCase() === name.toLowerCase());
+    if(!el) return {};
+    return getProductDataByEl(el);
+  }
+
+  /* ===== Detail modal ===== */
+  function showDetailFromEl(prodEl){
+    const d = getProductDataByEl(prodEl);
+    currentProduct = d;
+    modalImg.src = d.img;
+    modalTitle.textContent = d.name;
+    modalPrice.textContent = rupiah(d.price);
+    modalDesc.textContent = d.desc || '';
+    modalRating.textContent = '★ ' + (d.rating || 0);
+    modalQty.value = 1;
+    modalPayment.selectedIndex = 0;
+    detailOverlay.style.display = 'flex';
+  }
+  function closeDetail(){ detailOverlay.style.display = 'none'; currentProduct=null; }
+  function overlayClose(e){
+    if(e.target === e.currentTarget) closeDetail();
+  }
+
+  /* ===== Add to cart ===== */
+  function addToCartFromEl(prodEl){
+    const d = getProductDataByEl(prodEl);
+    addToCart(d.name, d.price, d.img, 1);
+    showToast('Ditambahkan ke keranjang: ' + d.name);
+  }
+  function modalAddToCart(){
+    if(!currentProduct) return;
+    const qty = Number(modalQty.value) || 1;
+    if(qty > currentProduct.stock){ showToast('Stok tidak cukup. Tersisa: ' + currentProduct.stock); return; }
+    addToCart(currentProduct.name, currentProduct.price, currentProduct.img, qty);
+    closeDetail(); showToast('Ditambahkan ke keranjang: ' + currentProduct.name);
+  }
+  function addToCart(name, price, img, qty=1){
+    const idx = cart.findIndex(i=>i.name===name);
+    if(idx>-1){
+      const newQty = cart[idx].qty + qty;
+      const stock = Number(getProductDataByName(name).stock || 9999);
+      if(newQty > stock){ showToast('Stok tidak cukup. Maks: ' + stock); return; }
+      cart[idx].qty = newQty;
+    } else {
+      cart.push({ name, price, img, qty });
+    }
+    saveCart();
+  }
+
+  /* ===== Cart UI ===== */
+  function toggleCart(){ if(cartDrawer.style.display==='flex') cartDrawer.style.display='none'; else openCart(); }
+  function openCart(){ cartDrawer.style.display='flex'; cartDrawer.style.flexDirection='column'; renderCart(); }
+  function clearCart(){ if(!confirm('Kosongkan keranjang?')) return; cart=[]; saveCart(); showToast('Keranjang dikosongkan'); }
+
+  /* ===== Checkout ===== */
+  function checkout(){
+    if(cart.length === 0){ showToast('Keranjang kosong'); return; }
+    const buyer = prompt('Masukkan nama pembeli:');
+    if(!buyer){ showToast('Checkout dibatalkan'); return; }
+    const pay = prompt('Metode pembayaran (ketik: Transfer / COD / QRIS):', 'Transfer');
+    if(!pay){ showToast('Checkout dibatalkan'); return; }
+    const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const summary = cart.map(i=>`${i.qty}x ${i.name}`).join(' | ');
+    const order = { buyer, payment: pay, items: cart, total, createdAt: new Date().toISOString() };
+    // Ask user whether to open WhatsApp or save locally
+    const goWhats = confirm(`Total ${rupiah(total)}\nItems: ${summary}\n\nBuka WhatsApp untuk kirim pesanan ke admin? (OK = WA, Cancel = Simpan lokal)`);
+    if(goWhats){
+      const adminNumber = '6281234567890'; // ganti sesuai admin
+      let msg = `Halo Admin Toko Bagir, saya ingin memesan:%0A`;
+      cart.forEach(it => { msg += `- ${it.qty} x ${encodeURIComponent(it.name)}%0A`; });
+      msg += `%0ATotal: ${encodeURIComponent(rupiah(total))}%0AMetode: ${encodeURIComponent(pay)}%0ANama: ${encodeURIComponent(buyer)}%0A`;
+      saveOrderLocally(order);
+      window.open(`https://wa.me/${adminNumber}?text=${msg}`, '_blank');
+      showToast('Membuka WhatsApp...');
+      cart = []; saveCart();
+    } else {
+      saveOrderLocally(order);
+      showToast('Pesanan disimpan lokal. Kami akan menghubungi Anda.');
+      cart = []; saveCart();
+    }
+  }
+
+  function modalOrder(){
+    if(!currentProduct) return;
+    const buyer = prompt('Masukkan nama pembeli:');
+    if(!buyer){ showToast('Dibatalkan'); return; }
+    const qty = Number(modalQty.value) || 1;
+    if(qty > currentProduct.stock){ showToast('Stok tidak cukup'); return; }
+    const pay = modalPayment.value || 'Transfer Bank';
+    const order = { buyer, payment: pay, items: [{ name: currentProduct.name, price: currentProduct.price, qty }], total: currentProduct.price*qty, createdAt: new Date().toISOString() };
+    const goWhats = confirm(`Pesan ${qty}x ${currentProduct.name}\nTotal ${rupiah(order.total)}\nBuka WhatsApp?`);
+    if(goWhats){
+      const adminNumber='6281234567890';
+      let msg = `Halo Admin Toko Bagir, saya mau pesan:%0A- ${qty} x ${encodeURIComponent(currentProduct.name)}%0ATotal: ${encodeURIComponent(rupiah(order.total))}%0AMetode: ${encodeURIComponent(pay)}%0ANama: ${encodeURIComponent(buyer)}%0A`;
+      saveOrderLocally(order); window.open(`https://wa.me/${adminNumber}?text=${msg}`,'_blank'); showToast('Membuka WhatsApp...'); closeDetail();
+    } else {
+      saveOrderLocally(order); showToast('Pesanan disimpan lokal'); closeDetail();
+    }
+  }
+
+  function saveOrderLocally(order){
+    const orders = JSON.parse(localStorage.getItem('bk_orders')||'[]');
+    orders.unshift(order);
+    localStorage.setItem('bk_orders', JSON.stringify(orders));
+    console.log('Order saved', order);
+  }
+
+  /* ===== Search ===== */
+  function searchProduct(){
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    document.querySelectorAll('.product').forEach(p=>{
+      const name = (p.getAttribute('data-name')||p.querySelector('h3')?.innerText).toLowerCase();
+      const desc = (p.querySelector('.small')?.innerText||'').toLowerCase();
+      p.style.display = (!q || name.includes(q) || desc.includes(q)) ? 'flex' : 'none';
+    });
+  }
+
+  /* ===== Promo countdown ===== */
+  function startCountdown(endDateStr){
+    const el = document.getElementById('promoCountdown');
+    const end = new Date(endDateStr).getTime();
+    function tick(){
+      const now = Date.now();
+      const diff = end - now;
+      if(diff <= 0){ el.textContent = 'Habis'; clearInterval(window._cnt); return; }
+      const h = Math.floor(diff / (1000*60*60));
+      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const s = Math.floor((diff % (1000*60)) / 1000);
+      el.textContent = `${String(h).padStart(2,'0')} : ${String(m).padStart(2,'0')} : ${String(s).padStart(2,'0')}`;
+    }
+    tick(); window._cnt = setInterval(tick, 1000);
+  }
+  // set promo to 48 hours from now
+  const promoEnd = new Date(Date.now() + 48*60*60*1000);
+  startCountdown(promoEnd.toISOString());
+
+  /* ===== Init ===== */
+  function init(){
+    renderCart();
+    // parallax effect for hero bg
+    const heroBg = document.getElementById('heroBg');
+    document.addEventListener('mousemove', e=>{
+      const wx = window.innerWidth/2, wy = window.innerHeight/2;
+      const dx = (e.clientX - wx)/wx, dy = (e.clientY - wy)/wy;
+      heroBg.style.transform = `translate3d(${dx*8}px, ${dy*6}px, 0) scale(1.03)`;
+      // slow movement for rgb lines
+      document.querySelectorAll('.rgb-effect').forEach((el,i)=> el.style.transform = `translateX(${dx*20*(i+1)}px)`);
+    });
+
+    // animate hero parallax shape
+    let t = 0;
+    setInterval(()=>{ t+=0.01; document.querySelector('.parallax-shape').style.transform = `translateX(${Math.sin(t)*8}px) translateY(${Math.cos(t)*6}px)`; }, 40);
+  }
+  init();
+
+  // Close modals with ESC
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ detailOverlay.style.display='none'; cartDrawer.style.display='none'; } });
+  
+
+</script>
+
+</body>
+</html>
